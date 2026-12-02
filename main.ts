@@ -77,6 +77,12 @@ let resumeSeq = -1;
 // True once the core has been built to target at least once.
 let coreBuilt = false;
 
+// Equity level that trips the floor: peak equity less FLOOR_BPS,
+// computed once per batch from the running peak.
+function floorThreshold(): bigint {
+  return (peakEquity * (10000n - FLOOR_BPS)) / 10000n;
+}
+
 // Return of the last five bars ending at the latest close, in bps.
 // Returns 0 until six closes are on record.
 function lastFiveBarsBps(): number {
@@ -108,7 +114,7 @@ await runBars({
 
     // Floor: a 4% fall from peak equity sells everything, then the bot
     // sits out for a while before rebuilding.
-    if (qty > 0n && equity < (peakEquity * (10000n - FLOOR_BPS)) / 10000n) {
+    if (qty > 0n && equity < floorThreshold()) {
       resumeSeq = state.seq + FLOOR_COOLDOWN;
       lastOrderSeq = state.seq;
       ordersSent += 1;
