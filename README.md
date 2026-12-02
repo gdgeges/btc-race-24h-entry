@@ -57,3 +57,6 @@ Note: `.makefun/owner.json` is not included in this local build. The kit
 requires it only when the repository owner is not the GitHub login linked
 to the entrant's account; add it with the linked wallet address at
 repository-creation time if that applies.
+
+[![Last commit](https://img.shields.io/github/last-commit/gdgeges/btc-race-24h-entry)](https://github.com/gdgeges/btc-race-24h-entry/commits/main)
+[![Stars](https://img.shields.io/github/stars/gdgeges/btc-race-24h-entry)](https://github.com/gdgeges/btc-race-24h-entry/stargazers)
